@@ -1,0 +1,8 @@
+body{
+    background-color:pink;
+    color:red;
+}
+.navbar-light .navbar-nav .nav-link
+{
+    color: red;
+}

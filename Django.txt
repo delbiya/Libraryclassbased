@@ -1,0 +1,362 @@
+1.what is django?
+
+Django is a high-level Python web framework that helps developers build secure, scalable, and maintainable web applications quickly.
+It follows the MVT (Model–View–Template) architecture.
+
+2.what are the fuctionalities provided by django?
+
+Admin Interface (auto-generated admin panel)
+
+ORM (Object Relational Mapper) for database operations
+
+Authentication System (login, logout, permissions)
+
+URL Routing (clean mapping of URLs to views)
+
+Template Engine
+
+Form Handling & Validation
+
+Middleware support
+
+Session Management
+
+Security features (CSRF, XSS, SQL injection protection)
+
+Caching Framework
+
+Internationalization (i18n)
+
+Signals
+
+File handling and staticfiles management
+
+
+3.what is the difference between project and app folder?
+Project
+
+The entire Django website.
+
+Contains the global configuration.
+
+Includes settings.py, urls.py, wsgi.py, asgi.py, manage.py.
+
+A project can contain multiple apps.
+
+App
+
+A module that performs one specific task of the project.
+
+Examples: blog, login system, cart, dashboard.
+
+Contains models.py, views.py, urls.py, admin.py.
+
+Multiple apps combine to form one Django project.
+
+
+
+4.what is the purpose of include() ?
+
+include() is used in urls.py to link the project URLs to app URLs.
+
+urlpatterns = [
+    path('books/', include('books.urls')),
+]
+
+
+Benefits of include():
+
+Keeps URLs modular
+
+Helps manage large projects
+
+Easier maintenance
+
+
+5.what are views? what are the different types of views in Django?
+
+Views are Python functions or classes that handle:
+
+Processing user requests
+
+Retrieving data from the database
+
+Returning a response (HTML, JSON, redirect)
+
+Django supports two types:
+
+1. Function-Based Views (FBV)
+
+A view written as a simple Python function.
+
+def home(request):
+    return HttpResponse("Hello")
+
+Easy to write
+ Best for small logic
+
+
+2. Class-Based Views (CBV)
+
+Views written as classes using Django’s built-in classes.
+
+from django.views import View
+class HomeView(View):
+    def get(self, request):
+        return HttpResponse("Hello")
+ More reusable
+ Supports inheritance
+ Cleaner for complex logic
+
+6. What is the purpose of render() function?
+
+`render()` is used to return an HTML webpage as a response by combining:
+
+* a template (HTML file)
+* context (data)
+* request object
+
+ Syntax:
+
+```python
+return render(request, 'template.html', context)
+```
+
+ Purpose:
+
+✔ Loads the HTML template
+✔ Injects data into template
+✔ Returns an HTTP response
+
+7. What is Context in render() function?
+
+Context is a dictionary that sends data from views to templates.
+
+Example:
+
+return render(request, 'home.html', context)
+
+
+8. What is Jinja2 templating?
+
+Jinja2 is Django’s template engine used to write dynamic HTML pages.
+
+### Features:
+
+* Variables: `{{ variable }}`
+* Conditions: `{% if %} ... {% endif %}`
+* Loops: `{% for item in list %}`
+* Template inheritance: `{% extends %}`
+* Filters: `{{ name|upper }}`
+
+9. How to configure staticfiles in Django?
+
+Step 1: Create static folder
+
+Step 2: Add STATIC_URL in settings.py
+
+
+STATIC_URL = 'static/'
+
+Step 3: Add STATICFILES_DIRS (optional)
+
+If you have project-level static files:
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+Step 4: Use static in templates
+
+At top of HTML:
+
+{% load static %}
+
+Use a static file:
+
+<link rel="stylesheet" href="{% static 'appname/style.css' %}">
+
+
+10. What is Template Inheritance?
+
+Template Inheritance is a feature in Django that allows one HTML template (child template) to reuse the structure of another template (base template). It helps maintain a common layout across multiple web pages without repeating code.
+
+Using template inheritance, common sections like header, footer, and navigation bar are written once in a base template, and other templates extend it and fill in specific content.
+
+11.  CSRF_Token
+
+CSRF (Cross-Site Request Forgery) token is a security mechanism used by Django to protect web applications from unauthorized form submissions.
+
+It ensures that requests sent to the server are from a trusted user
+
+Django generates a unique hidden token for each form
+
+The token is validated when the form is submitted
+
+12.What is the role of DjangoAdmin tool?
+
+Django Admin is a built-in web interface that allows developers to manage database records easily.
+
+Roles:
+
+Add, edit, delete database records
+
+Manage users and permissions
+
+View model data without writing SQL
+
+Useful for quick testing and administration
+
+
+13. What is the purpose of Django migrations
+
+Django migrations are used to apply changes in models to the database.
+
+Purpose:
+
+Create database tables
+
+Update table structure
+
+Track model changes over time
+
+Synchronize models with database
+
+python manage.py makemigrations
+python manage.py migrate
+
+14. What are models? and How t create a model in Django?
+
+Models represent database tables in Django using Python classes.
+
+Each model class = one table
+
+Each field = one column
+
+Creating a Model
+
+from django.db import models
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+    email = models.EmailField()
+
+
+python manage.py makemigrations
+python manage.py migrate
+
+15.What is ORM?
+ORM (Object Relational Mapping) is a technique that allows developers to interact with the database using Python objects instead of SQL queries.
+
+Benefits:
+
+No need to write SQL
+
+Database independent
+
+Faster development
+
+Secure and readable code
+
+16. How does  django handle user authenication?
+
+
+Django provides a **built-in authentication system** (`django.contrib.auth`) to manage **users, login, logout, passwords, and permissions**.
+
+### **Steps in Django Authentication Flow**
+
+1. **User submits login credentials**
+   (username & password through a form)
+
+2. **Authentication**
+
+```python
+from django.contrib.auth import authenticate
+user = authenticate(username='user', password='pass')
+```
+
+* Django checks credentials against the **User model**
+* Passwords are **hashed** (not stored in plain text)
+
+3. **Login**
+
+```python
+from django.contrib.auth import login
+login(request, user)
+```
+
+* Creates a **session**
+* User remains logged in across requests
+
+4. **Authorization**
+
+* Uses **permissions & groups**
+* Controls access to views and admin panel
+
+5. **Logout**
+
+```python
+from django.contrib.auth import logout
+logout(request)
+```
+
+17. What is MVT Architecture of Django?
+
+MVT stands for:
+
+* **Model**
+* **View**
+* **Template**
+
+It defines how Django applications are structured.
+
+---
+
+### **Model**
+
+* Handles **database**
+* Defines data structure using Python classes
+
+```python
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+```
+
+---
+
+### **View**
+
+* Contains **business logic**
+* Receives HTTP request and returns HTTP response
+
+```python
+def home(request):
+    return render(request, 'home.html')
+```
+
+---
+
+### **Template**
+
+* Handles **presentation layer**
+* HTML with dynamic data
+
+```html
+<h1>{{ title }}</h1>
+```
+
+---
+
+### **MVT Flow**
+
+1. User sends request
+2. URL maps to **View**
+3. View interacts with **Model**
+4. View sends data to **Template**
+5. Template returns HTML response
+
+---
+
+
+

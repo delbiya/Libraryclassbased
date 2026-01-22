@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+<div class="containter p-5 w-50 mt-5  mx-auto text-danger border border-3 border-danger">
+<h1 class="text-center" >Login</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+
+      <div class="mb-3 mt-3">
+        <input type="Submit" >
+      </div>
+    </form>
+    {% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+    </div>
+</div>
+{% endblock %}
